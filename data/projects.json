@@ -1,0 +1,50 @@
+[
+  {
+    "id": "seed-1",
+    "tag": "BUSINESS WEBSITE",
+    "title": "Fashion marketplace platform",
+    "desc": "A peer-to-peer resale marketplace with listings, checkout, and delivery logistics built in.",
+    "stats": [
+      "Mobile-first",
+      "Full checkout flow"
+    ],
+    "image": "/uploads/placeholder-marketplace.jpg",
+    "link": ""
+  },
+  {
+    "id": "seed-2",
+    "tag": "CRYPTO WEBSITE",
+    "title": "Web3 project landing page",
+    "desc": "A fast, credible front page built to earn trust and convert visitors into early adopters.",
+    "stats": [
+      "Wallet-ready",
+      "Built for trust"
+    ],
+    "image": "/uploads/placeholder-crypto.jpg",
+    "link": ""
+  },
+  {
+    "id": "seed-3",
+    "tag": "COMPUTER NETWORKING",
+    "title": "Office network setup",
+    "desc": "Wired and wireless network configuration for a growing team across multiple rooms.",
+    "stats": [
+      "Zero downtime",
+      "Full coverage"
+    ],
+    "image": "/uploads/placeholder-network.jpg",
+    "link": ""
+  },
+  {
+    "id": "seed-4",
+    "tag": "NETWORK SECURITY",
+    "title": "Firewall & access control rollout",
+    "desc": "Firewall configuration and access rules put in place to shield an existing office network.",
+    "stats": [
+      "Threats blocked",
+      "24/7 monitoring"
+    ],
+    "image": "/uploads/placeholder-security.jpg",
+    "link": ""
+  }
+]

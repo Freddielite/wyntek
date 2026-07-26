@@ -1,0 +1,291 @@
+@import "tailwindcss";
+
+:root {
+  --ink-950: #081c33;
+  --ink-900: #0b2440;
+  --ink-800: #123356;
+  --ink-700: #1c4670;
+  --paper: #f7fafd;
+  --paper-raised: #ffffff;
+  --line: #dde7f0;
+  --line-strong: #c3d4e3;
+  --accent-600: #0b6ea8;
+  --accent-500: #0e93cf;
+  --accent-100: #e3f2fa;
+  --indigo-500: #6366f1;
+  --indigo-600: #4f52e0;
+  --link-green: #2fbf71;
+  --muted-600: #3e5a74;
+  --muted-500: #52708c;
+  --background: var(--paper);
+  --foreground: var(--ink-900);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ink-950: var(--ink-950);
+  --color-ink-900: var(--ink-900);
+  --color-ink-800: var(--ink-800);
+  --color-ink-700: var(--ink-700);
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent-600: var(--accent-600);
+  --color-accent-500: var(--accent-500);
+  --color-accent-100: var(--accent-100);
+  --color-indigo-500: var(--indigo-500);
+  --color-indigo-600: var(--indigo-600);
+  --color-link-green: var(--link-green);
+  --color-muted-600: var(--muted-600);
+  --color-muted-500: var(--muted-500);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Archivo", Arial, Helvetica, sans-serif;
+}
+
+.font-display {
+  font-family: "Archivo", sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.font-mono-label {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+/* ---------- Aurora backgrounds ---------- */
+
+/* Static soft color wash for sections */
+.bg-aurora {
+  background:
+    radial-gradient(640px 420px at 10% 0%, rgba(14, 147, 207, 0.14), transparent 62%),
+    radial-gradient(720px 480px at 92% 8%, rgba(99, 102, 241, 0.13), transparent 62%),
+    radial-gradient(560px 440px at 78% 96%, rgba(47, 191, 113, 0.09), transparent 62%),
+    radial-gradient(520px 420px at 14% 92%, rgba(56, 189, 248, 0.11), transparent 62%),
+    var(--paper);
+}
+
+.bg-aurora-soft {
+  background:
+    radial-gradient(700px 420px at 88% 0%, rgba(99, 102, 241, 0.09), transparent 60%),
+    radial-gradient(640px 420px at 6% 100%, rgba(14, 147, 207, 0.1), transparent 60%),
+    var(--paper);
+}
+
+/* Drifting blur blobs. Place inside a relative, overflow-hidden parent */
+.blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(72px);
+  pointer-events: none;
+  will-change: transform;
+}
+.blob--cyan { background: rgba(14, 147, 207, 0.28); }
+.blob--indigo { background: rgba(99, 102, 241, 0.24); }
+.blob--mint { background: rgba(47, 191, 113, 0.2); }
+
+@keyframes drift-a {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(56px, -36px); }
+}
+@keyframes drift-b {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-48px, 40px); }
+}
+.animate-drift-a { animation: drift-a 16s ease-in-out infinite; }
+.animate-drift-b { animation: drift-b 20s ease-in-out infinite; }
+
+/* Dark gradient band (pillars, featured card, footer) */
+.bg-ink-gradient {
+  background-color: var(--ink-950);
+  background-image: linear-gradient(120deg, var(--ink-950) 0%, var(--ink-800) 48%, #23306b 100%);
+}
+
+/* Dot grid used on dark bands */
+.bg-dots-dark {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* When combined, layer dots over the gradient explicitly */
+.bg-ink-gradient.bg-dots-dark {
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(120deg, var(--ink-950) 0%, var(--ink-800) 48%, #23306b 100%);
+  background-size: 18px 18px, auto;
+}
+
+/* ---------- Gradient accents ---------- */
+
+.text-gradient-brand {
+  background: linear-gradient(90deg, var(--accent-500), var(--indigo-500), var(--accent-500));
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-pan 7s linear infinite;
+}
+
+.btn-gradient {
+  background: linear-gradient(120deg, var(--accent-600), var(--indigo-500));
+  background-size: 160% 100%;
+  transition: background-position 0.5s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+.btn-gradient:hover {
+  background-position: 100% 0;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 30px -12px rgba(79, 82, 224, 0.55);
+}
+
+@keyframes gradient-pan {
+  to { background-position: 200% 0; }
+}
+
+/* Glass card on top of aurora sections */
+.glass {
+  background: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 24px 60px -34px rgba(11, 36, 64, 0.4);
+}
+
+/* ---------- Status motif ---------- */
+
+.link-light {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--link-green);
+  box-shadow: 0 0 0 3px rgba(47, 191, 113, 0.18);
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.link-light--blink {
+  animation: blink 2.4s ease-in-out infinite;
+}
+
+/* Packet dots ride SVG motion paths (see Hero); hidden under reduced motion */
+
+/* ---------- Scroll reveal ---------- */
+
+.js .reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  /* Failsafe: if the reveal script never runs, force content visible after 2.5s */
+  animation: reveal-failsafe 0.5s ease 2.5s forwards;
+}
+@keyframes reveal-failsafe {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Once the reveal script is live, it owns visibility; cancel the failsafe
+   so sections can also fade back out when scrolled away. */
+.js .reveal--live {
+  animation: none;
+}
+.js .reveal--in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hero entrance (page load) */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: none; }
+}
+.rise-in {
+  opacity: 0;
+  animation: rise-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.rise-delay-1 { animation-delay: 0.08s; }
+.rise-delay-2 { animation-delay: 0.18s; }
+.rise-delay-3 { animation-delay: 0.28s; }
+.rise-delay-4 { animation-delay: 0.4s; }
+.rise-delay-5 { animation-delay: 0.55s; }
+
+/* ---------- Mobile performance ----------
+   Phones get the same look without the GPU-heavy parts:
+   static smaller blobs, solid cards instead of live backdrop blur. */
+
+@media (max-width: 1023px) {
+  .blob {
+    display: none;
+  }
+
+  /* Opacity-only reveals: no transform work while the page scrolls */
+  .js .reveal {
+    transform: none;
+    transition: opacity 0.5s ease;
+  }
+  .js .reveal--in {
+    transform: none;
+  }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  [class*="backdrop-blur"] {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* Sticky bars lose their blur above, so make them more opaque for readability */
+  header.sticky,
+  .sticky.top-0 {
+    background: rgba(255, 255, 255, 0.94);
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .packet-dot { display: none; }
+  .link-light--blink,
+  .animate-drift-a,
+  .animate-drift-b,
+  .text-gradient-brand {
+    animation: none;
+  }
+  .js .reveal,
+  .rise-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+  .btn-gradient,
+  .btn-gradient:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shipments Manager</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    body{padding:24px 0 60px;}
+    .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-bottom:18px;box-shadow:var(--shadow);}
+    .panel h2{font-size:18px;margin-bottom:4px;}
+    .hint{color:var(--muted);font-size:13.5px;margin-bottom:16px;}
+    label.f{display:block;font-size:12px;color:var(--muted);margin:12px 0 4px;}
+    label.f input,label.f select,label.f textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font:inherit;}
+    .ship{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px;}
+    .ship .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+    .steps{margin-top:10px;}
+    .step{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:14px;}
+    .step input[type=text]{flex:1;padding:7px 10px;border:1px solid var(--line);border-radius:7px;font:inherit;}
+    .note{background:#FFF7ED;border:1px solid #FED7AA;color:#9A3412;font-size:13.5px;padding:12px 14px;border-radius:10px;margin-bottom:18px;}
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;}
+    .del{border:1px solid var(--line);background:none;border-radius:8px;padding:7px 12px;cursor:pointer;color:#DC2626;}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1 style="margin-bottom:6px">Shipments Manager</h1>
+    <p class="hint">Add and update your shipments here, then click <strong>Download updated shipments.js</strong> and re-upload that file to your site.</p>
+    <div class="note">This editor runs entirely in your browser. Nothing is sent anywhere. It just rewrites your <code>shipments.js</code> file for you.</div>
+
+    <div class="panel">
+      <h2>Shipments</h2>
+      <p class="hint">Each shipment has a tracking code your customer will type in.</p>
+      <div id="ships"></div>
+      <div class="toolbar"><button class="btn btn-ghost" style="background:var(--primary);color:#fff" id="add">+ Add shipment</button></div>
+    </div>
+
+    <div class="toolbar">
+      <button class="btn btn-primary" id="save">Download updated shipments.js</button>
+      <a class="btn btn-accent" href="../index.html" target="_blank">Preview site</a>
+    </div>
+  </div>
+
+  <script src="../config.js"></script>
+  <script src="../shipments.js"></script>
+  <script>
+    var ships = (window.SITE_SHIPMENTS || []).map(function(s){ return JSON.parse(JSON.stringify(s)); });
+    var STATUSES = ["Picked up","In transit","Out for delivery","Delivered","Delayed"];
+    function draw(){
+      var box=document.getElementById('ships'); box.innerHTML='';
+      ships.forEach(function(s,i){
+        var el=document.createElement('div'); el.className='ship';
+        var steps=(s.history||[]).map(function(h,j){
+          return '<div class="step"><input type="checkbox" '+(h.done?'checked':'')+' data-done="'+i+'-'+j+'">'+
+            '<input type="text" value="'+(h.label||'').replace(/"/g,'&quot;')+'" data-hl="'+i+'-'+j+'" placeholder="Step">'+
+            '<input type="text" value="'+(h.place||'').replace(/"/g,'&quot;')+'" data-hp="'+i+'-'+j+'" placeholder="Place (optional)"></div>';
+        }).join('');
+        el.innerHTML=
+          '<div class="row"><label class="f">Tracking code<input data-f="code" data-i="'+i+'" value="'+(s.code||'')+'"></label>'+
+          '<label class="f">Status<select data-f="status" data-i="'+i+'">'+STATUSES.map(function(st){return '<option '+(st===s.status?'selected':'')+'>'+st+'</option>';}).join('')+'</select></label></div>'+
+          '<div class="row"><label class="f">Destination<input data-f="destination" data-i="'+i+'" value="'+(s.destination||'').replace(/"/g,'&quot;')+'"></label>'+
+          '<label class="f">Recipient<input data-f="recipient" data-i="'+i+'" value="'+(s.recipient||'').replace(/"/g,'&quot;')+'"></label></div>'+
+          '<label class="f">Last updated<input data-f="updated" data-i="'+i+'" value="'+(s.updated||'').replace(/"/g,'&quot;')+'"></label>'+
+          '<div class="steps"><strong style="font-size:13px;color:var(--muted)">Progress steps</strong>'+steps+'</div>'+
+          '<div class="toolbar"><button class="del" data-del="'+i+'">Delete shipment</button></div>';
+        box.appendChild(el);
+      });
+    }
+    document.addEventListener('input',function(e){
+      var t=e.target;
+      if(t.dataset.f!==undefined){ships[t.dataset.i][t.dataset.f]=t.value;}
+      if(t.dataset.hl!==undefined){var p=t.dataset.hl.split('-');ships[p[0]].history[p[1]].label=t.value;}
+      if(t.dataset.hp!==undefined){var p=t.dataset.hp.split('-');ships[p[0]].history[p[1]].place=t.value;}
+      if(t.dataset.done!==undefined){var p=t.dataset.done.split('-');ships[p[0]].history[p[1]].done=t.checked;}
+    });
+    document.addEventListener('click',function(e){
+      if(e.target.dataset.del!==undefined){ships.splice(Number(e.target.dataset.del),1);draw();}
+    });
+    document.getElementById('add').onclick=function(){
+      ships.push({code:"NEW"+(ships.length+1),recipient:"",destination:"",status:"Picked up",updated:"Today",
+        history:[{label:"Picked up",place:"",done:true},{label:"In transit",place:"",done:false},
+        {label:"Out for delivery",place:"",done:false},{label:"Delivered",place:"",done:false}]});
+      draw();
+    };
+    document.getElementById('save').onclick=function(){
+      window.SITE_SHIPMENTS=ships;
+      var js='// Updated via Shipments Manager\nwindow.SITE_SHIPMENTS = '+JSON.stringify(ships,null,2)+';\n'+
+        'window.SITE_SERVICES = '+JSON.stringify(window.SITE_SERVICES||[],null,2)+';\n'+
+        'window.SITE_REVIEWS = '+JSON.stringify(window.SITE_REVIEWS||[],null,2)+';\n';
+      var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([js],{type:'text/javascript'}));
+      a.download='shipments.js';document.body.appendChild(a);a.click();a.remove();
+    };
+    draw();
+  </script>
+</body>
+</html>

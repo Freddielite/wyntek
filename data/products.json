@@ -1,0 +1,106 @@
+[
+  {
+    "id": "shopcore8h3nq",
+    "createdAt": "2026-07-20T09:00:00.000Z",
+    "title": "Online Store — Live Customizer",
+    "desc": "A bold, marketplace-style storefront with a rotating hero banner, a flash-deals countdown, discount ribbons and star ratings on every product, a shopping cart and wishlist, customer reviews, and one-tap WhatsApp ordering. Design it live, then download your own copy.",
+    "price": 30000,
+    "image": "/uploads/product-ecommerce.png",
+    "file": "",
+    "customizable": true,
+    "templateKey": "ecommerce",
+    "highlights": [
+      "Shopping cart & wishlist",
+      "Customer reviews",
+      "WhatsApp ordering",
+      "No build step, works anywhere"
+    ]
+  },
+  {
+    "id": "shopproK9x2r",
+    "createdAt": "2026-07-20T09:00:00.000Z",
+    "title": "Online Store Pro — Live Customizer",
+    "desc": "The premium tier of our online store template: everything in Core, plus category filters, sort by price, a product detail popup with size and color variants, and live inventory badges so shoppers know what's actually in stock. Every element is live-editable before you buy.",
+    "price": 55000,
+    "image": "/uploads/product-ecommercePro.png",
+    "file": "",
+    "customizable": true,
+    "templateKey": "ecommercePro",
+    "highlights": [
+      "Category filters & price sort",
+      "Size & color variant picker",
+      "Stock badges",
+      "Product detail popups"
+    ]
+  },
+  {
+    "id": "shopelite7m4d",
+    "createdAt": "2026-07-20T09:00:00.000Z",
+    "title": "Online Store Elite — Live Customizer",
+    "desc": "Our top-tier online store template: a bold dark-mode marketplace design built to feel like a real multi-seller storefront, plus features that actually matter for running one. Verified-seller badges, a delivery-time estimator by city, and working coupon codes at checkout, on top of the live NGN/USD currency toggle, lightweight customer accounts with on-device order history, and exit-intent cart recovery backed by a real serverless endpoint. Fully live-editable before you buy.",
+    "price": 85000,
+    "image": "/uploads/product-ecommerceElite.png",
+    "file": "",
+    "customizable": true,
+    "templateKey": "ecommerceElite",
+    "highlights": [
+      "Dark marketplace design",
+      "Verified seller badges",
+      "Delivery time estimator",
+      "Working coupon codes",
+      "Live NGN ⇄ USD toggle",
+      "Exit-intent cart recovery"
+    ]
+  },
+  {
+    "id": "mrrsecirlxht7",
+    "createdAt": "2026-07-19T12:43:38.596Z",
+    "title": "Real Estate Website — Live Customizer",
+    "desc": "A polished real-estate site with search, listing detail pages, saved listings, a mortgage calculator, agent branding, and WhatsApp inquiries. Design it live, then download your own copy.",
+    "price": 35000,
+    "image": "/uploads/product-realestate.png",
+    "file": "",
+    "customizable": true,
+    "templateKey": "realestate",
+    "highlights": [
+      "Listing search & filters",
+      "Mortgage calculator",
+      "WhatsApp inquiries",
+      "Agent branding"
+    ]
+  },
+  {
+    "id": "prorealtor9k2vd",
+    "createdAt": "2026-07-19T12:43:38.596Z",
+    "title": "Real Estate Website Pro — Live Customizer",
+    "desc": "The premium tier of our real-estate template: 8 designer font pairings, a showcase layout, interactive map view, photo galleries, side-by-side listing comparison, advanced filters, and dark mode. Every element is live-editable before you buy.",
+    "price": 65000,
+    "image": "/uploads/product-realestatePro.png",
+    "file": "",
+    "customizable": true,
+    "templateKey": "realestatePro",
+    "highlights": [
+      "8 premium font pairings",
+      "Map view + photo galleries",
+      "Compare listings & dark mode",
+      "Advanced search filters"
+    ]
+  },
+  {
+    "id": "eliterealty4x9qz",
+    "createdAt": "2026-07-19T12:43:38.596Z",
+    "title": "Real Estate Website Elite — Live Customizer",
+    "desc": "Our top-tier real-estate template: a distinct dark, editorial \"Noir\" design for luxury and off-market brokers. Signature gated Private Collection blurs off-market listings until access is requested, backed by a real serverless endpoint. Includes team profiles, neighborhood guides, virtual tours, and a live NGN/USD toggle. Fully live-editable before you buy.",
+    "price": 95000,
+    "image": "/uploads/product-realestateElite.png",
+    "file": "",
+    "customizable": true,
+    "templateKey": "realestateElite",
+    "highlights": [
+      "Gated Private Collection + real backend",
+      "Exclusive dark \"Noir\" editorial design",
+      "Team showcase & neighborhood guide",
+      "Live NGN ⇄ USD toggle & printable brochures"
+    ]
+  }
+]

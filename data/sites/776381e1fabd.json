@@ -1,0 +1,197 @@
+{
+  "id": "776381e1fabd",
+  "productId": "shopproK9x2r",
+  "purchaseToken": "y7fanalrak",
+  "templateKey": "ecommercePro",
+  "kind": "products",
+  "passwordSalt": "8e54f82f069021be70d8511d22f6374d",
+  "passwordHash": "1c8381d608e11c8dba70e620aedac4889307ec750e85c0437a3fe0efe433e0aaea453e82e965fc569af4d92e6c5ccd87196796afef6e1696baaf7858ac5e2cba",
+  "password": "7JFCG-2JJF8",
+  "config": {
+    "siteName": "My Store",
+    "tagline": "Quality products, delivered to your door.",
+    "siteType": "ecommerce",
+    "colors": {
+      "primary": "#F76B1C",
+      "accent": "#E8175D",
+      "background": "#FFFFFF",
+      "text": "#14171F"
+    },
+    "font": "sans",
+    "layout": "grid",
+    "features": {
+      "cart": true,
+      "wishlist": true,
+      "reviews": true,
+      "whatsappOrder": true,
+      "categories": true,
+      "filters": true,
+      "variants": true,
+      "stockBadges": true
+    },
+    "categories": [
+      "All",
+      "Footwear",
+      "Bags",
+      "Electronics",
+      "Accessories"
+    ],
+    "contact": {
+      "whatsapp": "",
+      "email": "",
+      "instagram": ""
+    },
+    "currency": "NGN"
+  },
+  "items": [
+    {
+      "name": "Classic sneakers",
+      "price": 24500,
+      "compareAtPrice": 32000,
+      "rating": 4.6,
+      "reviewsCount": 128,
+      "emoji": "👟",
+      "color": "#6366F1",
+      "category": "Footwear",
+      "seller": "",
+      "verified": false,
+      "image": "https://images.unsplash.com/photo-1615743472612-93b21e520fad?q=80&w=800&auto=format&fit=crop",
+      "desc": "Everyday sneakers built for comfort and durability.",
+      "stock": 14,
+      "variants": {
+        "sizes": [
+          "38",
+          "39",
+          "40",
+          "41",
+          "42",
+          "43"
+        ]
+      }
+    },
+    {
+      "name": "Leather handbag",
+      "price": 18900,
+      "compareAtPrice": null,
+      "rating": 4.8,
+      "reviewsCount": 64,
+      "emoji": "👜",
+      "color": "#D97706",
+      "category": "Bags",
+      "seller": "",
+      "verified": false,
+      "image": "https://images.unsplash.com/photo-1598532163257-ae3c6b2524b6?q=80&w=800&auto=format&fit=crop",
+      "desc": "Genuine leather handbag with adjustable strap.",
+      "stock": 3,
+      "variants": {
+        "colors": [
+          {
+            "name": "Tan",
+            "hex": "#D97706"
+          },
+          {
+            "name": "Black",
+            "hex": "#111827"
+          },
+          {
+            "name": "Wine",
+            "hex": "#7F1D1D"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Wireless earbuds",
+      "price": 15000,
+      "compareAtPrice": 21000,
+      "rating": 4.3,
+      "reviewsCount": 210,
+      "emoji": "🎧",
+      "color": "#0EA5E9",
+      "category": "Electronics",
+      "seller": "",
+      "verified": false,
+      "image": "https://images.unsplash.com/photo-1583343894790-5cff219de28a?q=80&w=800&auto=format&fit=crop",
+      "desc": "Bluetooth 5.3 earbuds with 30-hour battery life.",
+      "stock": 0
+    },
+    {
+      "name": "Ankara fabric (6 yds)",
+      "price": 9500,
+      "compareAtPrice": null,
+      "rating": 4.9,
+      "reviewsCount": 41,
+      "emoji": "🧵",
+      "color": "#DB2777",
+      "category": "Accessories",
+      "seller": "",
+      "verified": false,
+      "image": "https://images.unsplash.com/photo-1552710307-537199cd41c0?q=80&w=800&auto=format&fit=crop",
+      "desc": "Premium wax print, 6 full yards, ready to sew.",
+      "stock": 22,
+      "variants": {
+        "colors": [
+          {
+            "name": "Coral",
+            "hex": "#DB2777"
+          },
+          {
+            "name": "Indigo",
+            "hex": "#3730A3"
+          },
+          {
+            "name": "Gold",
+            "hex": "#CA8A04"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Smart watch",
+      "price": 32000,
+      "compareAtPrice": 39000,
+      "rating": 4.4,
+      "reviewsCount": 97,
+      "emoji": "⌚",
+      "color": "#059669",
+      "category": "Electronics",
+      "seller": "",
+      "verified": false,
+      "image": "https://images.unsplash.com/photo-1624096104992-9b4fa3a279dd?q=80&w=800&auto=format&fit=crop",
+      "desc": "Heart-rate tracking, notifications, 7-day battery.",
+      "stock": 6,
+      "variants": {
+        "colors": [
+          {
+            "name": "Black",
+            "hex": "#111827"
+          },
+          {
+            "name": "Silver",
+            "hex": "#94A3B8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Sunglasses",
+      "price": 7500,
+      "compareAtPrice": null,
+      "rating": 4.5,
+      "reviewsCount": 33,
+      "emoji": "🕶️",
+      "color": "#475569",
+      "category": "Accessories",
+      "seller": "",
+      "verified": false,
+      "image": "https://images.unsplash.com/photo-1523884156331-22cc4f5df98d?q=80&w=800&auto=format&fit=crop",
+      "desc": "UV400 protection, lightweight polarized lenses.",
+      "stock": 9
+    }
+  ],
+  "status": "active",
+  "lastLoginAt": null,
+  "customDomain": null,
+  "createdAt": "2026-07-26T20:58:37.323Z",
+  "updatedAt": "2026-07-26T20:58:37.323Z"
+}

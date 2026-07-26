@@ -1,0 +1,43 @@
+[
+  {
+    "id": "ms2a4gf54b5eeq",
+    "templateKey": "ecommercePro",
+    "config": {
+      "siteName": "My Store",
+      "tagline": "Quality products, delivered to your door.",
+      "siteType": "ecommerce",
+      "colors": {
+        "primary": "#F76B1C",
+        "accent": "#E8175D",
+        "background": "#FFFFFF",
+        "text": "#14171F"
+      },
+      "font": "sans",
+      "layout": "grid",
+      "features": {
+        "cart": true,
+        "wishlist": true,
+        "reviews": true,
+        "whatsappOrder": true,
+        "categories": true,
+        "filters": true,
+        "variants": true,
+        "stockBadges": true
+      },
+      "categories": [
+        "All",
+        "Footwear",
+        "Bags",
+        "Electronics",
+        "Accessories"
+      ],
+      "contact": {
+        "whatsapp": "",
+        "email": "",
+        "instagram": ""
+      },
+      "currency": "NGN"
+    },
+    "createdAt": "2026-07-26T20:57:31.939Z"
+  }
+]

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loading...</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="marquee" id="marquee">
+    <div class="marquee-track" id="marquee-track"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-in">
+      <div class="brand" id="brand"></div>
+      <nav class="nav" id="nav"></nav>
+      <div class="header-actions" id="header-actions"></div>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false">&#9776;</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-bg" id="hero-bg" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <span class="hero-eyebrow" id="hero-eyebrow">By private appointment</span>
+      <h1 id="hero-title"></h1>
+      <p id="hero-tagline"></p>
+
+      <form class="search-bar" id="search-bar">
+        <div class="search-row">
+          <select id="s-type" aria-label="Buy or rent">
+            <option value="">All listings</option>
+            <option value="sale">For sale</option>
+            <option value="rent">For rent</option>
+          </select>
+          <input id="s-city" type="text" placeholder="City or neighborhood" aria-label="City">
+          <select id="s-max" aria-label="Max price">
+            <option value="">Any price</option>
+            <option value="50000000">Up to 50M</option>
+            <option value="150000000">Up to 150M</option>
+            <option value="350000000">Up to 350M</option>
+            <option value="700000000">Up to 700M</option>
+          </select>
+          <button type="submit" class="btn btn-primary">Search</button>
+        </div>
+        <div class="search-row search-row-advanced" id="advanced-filters">
+          <label class="range-field">
+            <span>Min beds</span>
+            <select id="s-beds" aria-label="Minimum beds">
+              <option value="">Any</option>
+              <option value="1">1+</option>
+              <option value="2">2+</option>
+              <option value="3">3+</option>
+              <option value="4">4+</option>
+              <option value="5">5+</option>
+            </select>
+          </label>
+          <label class="range-field">
+            <span>Min baths</span>
+            <select id="s-baths" aria-label="Minimum baths">
+              <option value="">Any</option>
+              <option value="1">1+</option>
+              <option value="2">2+</option>
+              <option value="3">3+</option>
+              <option value="4">4+</option>
+            </select>
+          </label>
+          <label class="range-field range-field-slider">
+            <span>Min price: <b id="s-min-out">Any</b></span>
+            <input id="s-min" type="range" min="0" max="650000000" step="1000000" value="0">
+          </label>
+        </div>
+      </form>
+
+      <div class="hero-stats" id="hero-stats"></div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section id="exclusive-section" class="exclusive-section" hidden>
+      <div class="section-head">
+        <h2 class="section-title" data-index="01" id="exclusive-title">Private Collection</h2>
+        <span class="result-count">Off-market &amp; by-invitation properties</span>
+      </div>
+      <div class="gate-banner" id="gate-banner" hidden>
+        <span class="lock">&#128274;</span>
+        <span>These listings are shown to verified clients only. Request access to view price, address, and full details.</span>
+      </div>
+      <div id="exclusive-row" class="showcase-row exclusive-row"></div>
+    </section>
+
+    <section id="listings" class="listings-section">
+      <div class="section-head">
+        <h2 class="section-title" data-index="02" id="listings-title">Featured listings</h2>
+        <span class="result-count" id="result-count"></span>
+      </div>
+      <div id="showcase-row" class="showcase-row"></div>
+      <div id="listing-grid"></div>
+      <p class="empty-state" id="empty-state" hidden>No listings match your search. Try widening it.</p>
+    </section>
+
+    <section id="map-section" class="map-section" hidden>
+      <div class="section-head">
+        <h2 class="section-title" data-index="03">Map view</h2>
+        <span class="result-count">Explore listings by location</span>
+      </div>
+      <div id="map" class="map-box"></div>
+    </section>
+
+    <section id="neighborhood-section" class="neighborhood-section" hidden>
+      <div class="section-head">
+        <h2 class="section-title" data-index="04">Neighborhood guide</h2>
+        <span class="result-count">Know the area before you view</span>
+      </div>
+      <div id="neighborhood-grid" class="neighborhood-grid"></div>
+    </section>
+
+    <section id="team-section" class="team-section">
+      <div class="section-head">
+        <h2 class="section-title" data-index="05">Your team</h2>
+        <span class="result-count">Direct access, no call centers</span>
+      </div>
+      <div id="team-grid" class="team-grid"></div>
+    </section>
+
+    <section id="calc-section" class="calc-section" hidden>
+      <div class="section-head">
+        <h2 class="section-title" data-index="06">Mortgage calculator</h2>
+        <span class="result-count">Estimate your monthly payment</span>
+      </div>
+      <div class="calc-box">
+        <div class="calc-field">
+          <label for="c-price">Home price</label>
+          <input id="c-price" type="number" value="150000000" min="0" step="100000">
+        </div>
+        <div class="calc-field">
+          <label for="c-down">Down payment</label>
+          <input id="c-down" type="number" value="30000000" min="0" step="100000">
+        </div>
+        <div class="calc-field">
+          <label for="c-rate">Interest rate % (yearly)</label>
+          <input id="c-rate" type="number" value="18" min="0" max="40" step="0.1">
+        </div>
+        <div class="calc-field">
+          <label for="c-years">Term (years)</label>
+          <input id="c-years" type="number" value="15" min="1" max="40" step="1">
+        </div>
+        <div class="calc-result">
+          <span>Estimated monthly payment</span>
+          <strong id="calc-output">—</strong>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews-section" class="reviews-section" hidden>
+      <div class="section-head">
+        <h2 class="section-title" data-index="07">What clients say</h2>
+        <span class="result-count"></span>
+      </div>
+      <div class="reviews" id="reviews"></div>
+    </section>
+
+    <section id="lead-section" class="lead-section">
+      <h2 class="section-title" data-index="08">Request a private consultation</h2>
+      <p class="lead-note">Every inquiry is handled directly by a principal broker, never a call center.</p>
+      <form class="lead-form" id="lead-form">
+        <input id="l-name" type="text" placeholder="Your name" required>
+        <input id="l-phone" type="text" placeholder="Phone or WhatsApp" required>
+        <textarea id="l-message" rows="3" placeholder="Which property, and what would you like to know?"></textarea>
+        <button type="submit" class="btn btn-primary btn-block">Send inquiry</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-in">
+      <div id="footer-brand"></div>
+      <div class="footer-contact" id="footer-contact"></div>
+    </div>
+  </footer>
+
+  <!-- Saved listings drawer (only active if features.savedListings is on) -->
+  <div class="cart-overlay" id="saved-overlay" hidden></div>
+  <aside class="cart-drawer" id="saved-drawer" hidden>
+    <div class="cart-head">
+      <strong>Saved listings</strong>
+      <button class="icon-btn" id="saved-close" aria-label="Close">&times;</button>
+    </div>
+    <div class="cart-items" id="saved-items"></div>
+  </aside>
+
+  <!-- Listing detail modal -->
+  <div class="modal-overlay" id="modal-overlay" hidden>
+    <div class="modal" id="modal-box"></div>
+  </div>
+
+  <!-- Private access request modal (Elite-only gate) -->
+  <div class="modal-overlay" id="gate-overlay" hidden>
+    <div class="modal gate-modal" id="gate-box"></div>
+  </div>
+
+  <!-- Compare tray + modal -->
+  <div class="compare-tray" id="compare-tray" hidden>
+    <div class="compare-tray-in">
+      <span id="compare-count">0 selected</span>
+      <div class="compare-tray-actions">
+        <button class="btn btn-outline" id="compare-clear">Clear</button>
+        <button class="btn btn-primary" id="compare-open">Compare</button>
+      </div>
+    </div>
+  </div>
+  <div class="modal-overlay" id="compare-overlay" hidden>
+    <div class="modal modal-wide" id="compare-box"></div>
+  </div>
+
+  <!-- Printable brochure (only visible via window.print) -->
+  <div id="brochure-print" class="brochure-print"></div>
+
+  <script src="site.js"></script>
+  <script src="config.js"></script>
+  <script src="listings.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loading...</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="top-strip">Free WhatsApp ordering &middot; <strong>Pay on delivery available</strong></div>
+
+  <header class="site-header">
+    <div class="wrap header-in">
+      <div class="brand" id="brand"></div>
+      <nav class="nav" id="nav"></nav>
+      <div class="header-actions" id="header-actions"></div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-inner-wrap" style="position:relative;">
+      <button class="hero-arrow prev" id="hero-prev" aria-label="Previous">&#8249;</button>
+      <div class="hero-track" id="hero-track"></div>
+      <button class="hero-arrow next" id="hero-next" aria-label="Next">&#8250;</button>
+    </div>
+    <div class="hero-dots" id="hero-dots"></div>
+  </section>
+
+  <section class="trust-strip">
+    <div class="wrap trust-in">
+      <div class="trust-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v6c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6l7-3z" stroke="currentColor" stroke-width="1.8"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.8"/></svg>
+        <span>Secure checkout<span class="sub">Your info stays private</span></span>
+      </div>
+      <div class="trust-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 7h11v9H3z" stroke="currentColor" stroke-width="1.8"/><path d="M14 10h4l3 3v3h-7z" stroke="currentColor" stroke-width="1.8"/><circle cx="7" cy="18" r="1.6" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="18" r="1.6" stroke="currentColor" stroke-width="1.8"/></svg>
+        <span>Fast delivery<span class="sub">Across the city &amp; beyond</span></span>
+      </div>
+      <div class="trust-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3a9 9 0 100 18 9 9 0 000-18z" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 12.5l2 2 5-5" stroke="currentColor" stroke-width="1.8"/></svg>
+        <span>WhatsApp support<span class="sub">Real replies, real fast</span></span>
+      </div>
+      <div class="trust-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 4h16v5H4z" stroke="currentColor" stroke-width="1.8"/><path d="M4 9v11h16V9" stroke="currentColor" stroke-width="1.8"/><path d="M9 13h6" stroke="currentColor" stroke-width="1.8"/></svg>
+        <span>Easy returns<span class="sub">Not right? Send it back</span></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="deals-section wrap" id="deals-section">
+    <div class="deals-head">
+      <div class="deals-title"><span class="deals-flame">&#128293;</span><h2>Flash deals</h2></div>
+      <div class="countdown" id="deals-countdown"></div>
+    </div>
+    <div class="deals-row" id="deals-row"></div>
+  </section>
+
+  <main class="wrap">
+    <section id="products" class="products-section">
+      <div class="products-head">
+        <h2 class="section-title" id="products-title">Our products</h2>
+        <div class="toolbar" id="toolbar">
+          <div class="cat-pills" id="cat-pills"></div>
+          <select id="price-sort" class="select-sort">
+            <option value="">Sort: featured</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+          </select>
+        </div>
+      </div>
+      <div id="product-grid"></div>
+      <div class="empty-state" id="empty-state" hidden>No products match these filters.</div>
+    </section>
+
+    <section id="reviews-section" class="reviews-section" hidden>
+      <h2 class="section-title">What customers say</h2>
+      <div class="reviews" id="reviews"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-top">
+      <div>
+        <div class="footer-brand" id="footer-brand"></div>
+        <p class="footer-tagline" id="footer-tagline"></p>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a href="#products">All products</a>
+        <a href="#reviews-section" id="footer-reviews-link">Reviews</a>
+      </div>
+      <div class="footer-col">
+        <h4>Get in touch</h4>
+        <div class="footer-contact" id="footer-contact"></div>
+      </div>
+    </div>
+    <div class="wrap footer-badges">
+      <div class="footer-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v6c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6l7-3z" stroke="currentColor" stroke-width="2"/></svg>Secure payments</div>
+      <div class="footer-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 7h11v9H3z" stroke="currentColor" stroke-width="2"/><path d="M14 10h4l3 3v3h-7z" stroke="currentColor" stroke-width="2"/></svg>Fast delivery</div>
+      <div class="footer-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 4h16v5H4zM4 9v11h16V9" stroke="currentColor" stroke-width="2"/></svg>Easy returns</div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span id="footer-copy"></span>
+      <span>Built with Wyntek</span>
+    </div>
+  </footer>
+
+  <!-- Product detail modal (variant picker) -->
+  <div class="modal-overlay" id="product-overlay" hidden></div>
+  <div class="modal product-modal" id="product-modal" hidden>
+    <button class="icon-btn modal-close" id="product-close" aria-label="Close">&times;</button>
+    <div id="product-modal-body"></div>
+  </div>
+
+  <!-- Cart drawer (only active if features.cart is on) -->
+  <div class="cart-overlay" id="cart-overlay" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" hidden>
+    <div class="cart-head">
+      <strong>Your cart</strong>
+      <button class="icon-btn" id="cart-close" aria-label="Close cart">&times;</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-foot">
+      <div class="cart-total"><span>Total</span><strong id="cart-total"></strong></div>
+      <button class="btn btn-primary btn-block" id="cart-checkout">Checkout</button>
+    </div>
+  </aside>
+
+  <script src="site.js"></script>
+  <script src="config.js"></script>
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

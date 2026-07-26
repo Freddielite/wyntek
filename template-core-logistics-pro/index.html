@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loading...</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-in">
+      <div class="brand" id="brand"></div>
+      <nav class="nav" id="nav"></nav>
+      <a class="btn btn-accent btn-sm" id="header-cta" href="#track">Track a package</a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Menu">&#9776;</button>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <div class="hero-badge">CITY-WIDE COURIER</div>
+        <h1 id="hero-title"></h1>
+        <p id="hero-sub"></p>
+        <div class="hero-actions">
+          <a class="btn btn-accent" id="hero-quote">Get a quote</a>
+          <a class="btn btn-ghost" href="#estimate">Estimate cost</a>
+        </div>
+      </div>
+      <div class="track-card" id="track">
+        <div class="track-head"><span class="track-dot"></span><strong>Track your shipment</strong></div>
+        <p class="track-hint">Enter your tracking number to see live status.</p>
+        <form class="track-form" id="track-form">
+          <input id="track-input" placeholder="e.g. SWD1024" autocomplete="off" />
+          <button class="btn btn-primary" type="submit">Track</button>
+        </form>
+        <div class="track-result" id="track-result"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRO: rate estimator + booking -->
+  <section class="tools" id="estimate">
+    <div class="wrap tools-in">
+      <div class="tool-card">
+        <h3>Estimate your delivery cost</h3>
+        <p class="tool-sub">A quick estimate based on distance and package size.</p>
+        <div class="tool-fields">
+          <label>Approx. distance (km)<input type="number" id="est-km" min="1" value="10"></label>
+          <label>Package size
+            <select id="est-size"><option value="small">Small (envelope/box)</option><option value="medium">Medium</option><option value="large">Large</option></select>
+          </label>
+        </div>
+        <button class="btn btn-primary btn-block" id="est-go">Calculate estimate</button>
+        <div class="est-out" id="est-out"></div>
+      </div>
+
+      <div class="tool-card">
+        <h3>Book a pickup</h3>
+        <p class="tool-sub">Fill this in and we'll confirm on WhatsApp.</p>
+        <div class="tool-fields">
+          <label>Pickup address<input type="text" id="bk-from" placeholder="Where should we collect?"></label>
+          <label>Delivery address<input type="text" id="bk-to" placeholder="Where's it going?"></label>
+          <label>Your phone<input type="text" id="bk-phone" placeholder="080..."></label>
+        </div>
+        <button class="btn btn-accent btn-block" id="bk-go">Request pickup</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="wrap">
+      <h2 class="section-title">What we deliver</h2>
+      <div class="service-grid" id="service-grid"></div>
+    </div>
+  </section>
+
+  <section class="coverage" id="coverage">
+    <div class="wrap">
+      <h2 class="section-title">Where we go</h2>
+      <p class="section-sub">We cover the city and dispatch nationwide.</p>
+      <div class="coverage-tags" id="coverage-tags"></div>
+    </div>
+  </section>
+
+  <section class="reviews" id="reviews">
+    <div class="wrap">
+      <h2 class="section-title">Trusted by senders</h2>
+      <div class="review-grid" id="review-grid"></div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap cta-in">
+      <div><h2 id="cta-title"></h2><p>Book a pickup in minutes. We'll handle the rest.</p></div>
+      <a class="btn btn-accent btn-lg" id="cta-btn">Book a pickup</a>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap footer-in">
+      <div><div class="brand" id="footer-brand"></div><p class="footer-addr" id="footer-addr"></p></div>
+      <div class="footer-contact" id="footer-contact"></div>
+    </div>
+  </footer>
+
+  <script src="site.js"></script>
+  <script src="config.js"></script>
+  <script src="shipments.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.getElementById('menu-toggle').addEventListener('click',function(){document.getElementById('nav').classList.toggle('open');});
+    document.getElementById('nav').addEventListener('click',function(e){if(e.target.tagName==='A')this.classList.remove('open');});
+  </script>
+</body>
+</html>

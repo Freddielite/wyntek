@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Operations Dashboard</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    body{padding:0 0 60px;}
+    .topbar{background:var(--primary);color:#fff;padding:16px 0;}
+    .topbar .wrap{display:flex;align-items:center;justify-content:space-between;}
+    .topbar h1{font-size:19px;}
+    .live{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;}
+    .blip{width:8px;height:8px;border-radius:50%;background:#4ADE80;box-shadow:0 0 0 3px rgba(74,222,128,.3);}
+    .grid{display:grid;grid-template-columns:340px 1fr;gap:22px;margin-top:24px;}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);}
+    .card h2{font-size:17px;margin-bottom:14px;}
+    label.f{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px;font-weight:600;}
+    label.f input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font:inherit;}
+    .ship{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px;}
+    .ship .top{display:flex;justify-content:space-between;align-items:center;gap:10px;}
+    .ship .code{font-weight:800;font-family:var(--display);}
+    .ship .pill{font-size:11px;font-weight:700;padding:4px 11px;border-radius:999px;background:var(--accent);color:#231000;}
+    .ship .pill.delivered{background:#16A34A;color:#fff;}
+    .ship .meta{font-size:13px;color:var(--muted);margin:6px 0 10px;}
+    .ship .acts{display:flex;gap:8px;flex-wrap:wrap;}
+    .mini{border:1px solid var(--line);background:none;border-radius:8px;padding:7px 12px;cursor:pointer;font:inherit;font-size:13px;font-weight:600;}
+    .mini.primary{background:var(--primary);color:#fff;border-color:var(--primary);}
+    .mini.danger{color:#DC2626;}
+    .auth{max-width:360px;margin:80px auto;text-align:center;}
+    .empty{color:var(--muted);text-align:center;padding:30px;}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px;}
+    .stat{background:color-mix(in srgb,var(--primary) 6%,transparent);border-radius:12px;padding:14px;text-align:center;}
+    .stat .v{font-size:22px;font-weight:800;font-family:var(--display);color:var(--primary);}
+    .stat .l{font-size:11px;color:var(--muted);}
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script src="../config.js"></script>
+  <script>
+    var API = (window.SITE_CONFIG.apiBase || "").replace(/\/$/, "");
+    var key = sessionStorage.getItem("swiftdrop_key") || "";
+
+    function h(html){document.getElementById("app").innerHTML=html;}
+    function authScreen(msg){
+      h('<div class="wrap"><div class="auth card"><h2>Operations Dashboard</h2>'+
+        '<p style="color:var(--muted);font-size:14px;margin-bottom:14px">Enter your admin key to manage live shipments.</p>'+
+        (msg?'<p style="color:#DC2626;font-size:13px;margin-bottom:10px">'+msg+'</p>':'')+
+        '<label class="f" style="text-align:left">Admin key<input id="k" type="password" placeholder="your admin key"></label>'+
+        '<button class="btn btn-primary btn-block" style="margin-top:14px" id="login">Sign in</button></div></div>');
+      document.getElementById("login").onclick=function(){
+        key=document.getElementById("k").value.trim();
+        sessionStorage.setItem("swiftdrop_key",key);
+        boot();
+      };
+    }
+    function api(pathname,opts){
+      opts=opts||{};opts.headers=Object.assign({"Content-Type":"application/json","x-admin-key":key},opts.headers||{});
+      return fetch(API+pathname,opts);
+    }
+    function dash(list){
+      var delivered=list.filter(function(s){return /deliver/i.test(s.status);}).length;
+      var rows=list.length?list.map(function(s){
+        var del=/deliver/i.test(s.status);
+        return '<div class="ship"><div class="top"><span class="code">'+s.code+'</span>'+
+          '<span class="pill'+(del?' delivered':'')+'">'+s.status+'</span></div>'+
+          '<div class="meta">'+(s.recipient?s.recipient+' \u00b7 ':'')+(s.destination||'')+' \u00b7 '+(s.updated||'')+'</div>'+
+          '<div class="acts">'+(del?'':'<button class="mini primary" data-adv="'+s.id+'">Advance status \u2192</button>')+
+          '<button class="mini danger" data-del="'+s.id+'">Delete</button></div></div>';
+      }).join(''):'<div class="empty">No shipments yet. Create your first one on the left.</div>';
+      h('<div class="topbar"><div class="wrap"><h1>'+window.SITE_CONFIG.siteName+' \u00b7 Operations</h1>'+
+        '<span class="live"><span class="blip"></span>LIVE</span></div></div>'+
+        '<div class="wrap"><div class="grid">'+
+        '<div class="card"><h2>New shipment</h2>'+
+        '<label class="f">Recipient<input id="n-rec" placeholder="Customer name"></label>'+
+        '<label class="f">Destination<input id="n-dest" placeholder="Delivery address"></label>'+
+        '<label class="f">Tracking code (optional)<input id="n-code" placeholder="auto-generated if blank"></label>'+
+        '<button class="btn btn-primary btn-block" style="margin-top:14px" id="create">Create shipment</button>'+
+        '<p style="font-size:12px;color:var(--muted);margin-top:10px">A tracking number is generated automatically. Customers track it live on your homepage.</p></div>'+
+        '<div class="card"><div class="stats">'+
+        '<div class="stat"><div class="v">'+list.length+'</div><div class="l">TOTAL</div></div>'+
+        '<div class="stat"><div class="v">'+(list.length-delivered)+'</div><div class="l">ACTIVE</div></div>'+
+        '<div class="stat"><div class="v">'+delivered+'</div><div class="l">DELIVERED</div></div></div>'+
+        '<h2>Live shipments</h2>'+rows+'</div></div></div>');
+      document.getElementById("create").onclick=function(){
+        var body={recipient:document.getElementById("n-rec").value,destination:document.getElementById("n-dest").value,code:document.getElementById("n-code").value,
+          places:["Origin hub","In transit","Local dispatch","Doorstep"]};
+        if(!body.destination){alert("Destination is required");return;}
+        api("/api/shipments",{method:"POST",body:JSON.stringify(body)}).then(function(r){return r.json();}).then(function(){boot();});
+      };
+      document.addEventListener("click",function(e){
+        if(e.target.dataset&&e.target.dataset.adv){api("/api/shipments/"+e.target.dataset.adv,{method:"PATCH",body:JSON.stringify({action:"advance"})}).then(function(){boot();});}
+        if(e.target.dataset&&e.target.dataset.del){if(confirm("Delete this shipment?"))api("/api/shipments/"+e.target.dataset.del,{method:"DELETE"}).then(function(){boot();});}
+      },{once:true});
+    }
+    function boot(){
+      if(!key){authScreen();return;}
+      api("/api/shipments").then(function(r){
+        if(r.status===401){sessionStorage.removeItem("swiftdrop_key");key="";authScreen("That key wasn't accepted.");throw new Error("auth");}
+        return r.json();
+      }).then(function(d){dash(d.shipments||[]);}).catch(function(){});
+    }
+    boot();
+  </script>
+</body>
+</html>

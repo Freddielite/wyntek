@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loading...</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-in">
+      <div class="brand" id="brand"></div>
+      <nav class="nav" id="nav"></nav>
+      <div class="header-actions" id="header-actions"></div>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false">&#9776;</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="hero-eyebrow" id="hero-eyebrow">Find your next address</span>
+      <h1 id="hero-title"></h1>
+      <p id="hero-tagline"></p>
+
+      <form class="search-bar" id="search-bar">
+        <select id="s-type" aria-label="Buy or rent">
+          <option value="">All listings</option>
+          <option value="sale">For sale</option>
+          <option value="rent">For rent</option>
+        </select>
+        <input id="s-city" type="text" placeholder="City or neighborhood" aria-label="City">
+        <select id="s-max" aria-label="Max price">
+          <option value="">Any price</option>
+          <option value="20000000">Up to 20M</option>
+          <option value="50000000">Up to 50M</option>
+          <option value="100000000">Up to 100M</option>
+          <option value="250000000">Up to 250M</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Search</button>
+      </form>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section id="listings" class="listings-section">
+      <div class="section-head">
+        <h2 class="section-title" id="listings-title">Featured listings</h2>
+        <span class="result-count" id="result-count"></span>
+      </div>
+      <div id="listing-grid"></div>
+      <p class="empty-state" id="empty-state" hidden>No listings match your search. Try widening it.</p>
+    </section>
+
+    <section id="agent-section" class="agent-section">
+      <div class="agent-card">
+        <div class="agent-photo" id="agent-photo"></div>
+        <div>
+          <div class="agent-name" id="agent-name"></div>
+          <div class="agent-title" id="agent-title"></div>
+          <p class="agent-bio" id="agent-bio"></p>
+          <div class="agent-actions" id="agent-actions"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="calc-section" class="calc-section" hidden>
+      <h2 class="section-title">Mortgage calculator</h2>
+      <div class="calc-box">
+        <div class="calc-field">
+          <label for="c-price">Home price</label>
+          <input id="c-price" type="number" value="50000000" min="0" step="100000">
+        </div>
+        <div class="calc-field">
+          <label for="c-down">Down payment</label>
+          <input id="c-down" type="number" value="10000000" min="0" step="100000">
+        </div>
+        <div class="calc-field">
+          <label for="c-rate">Interest rate % (yearly)</label>
+          <input id="c-rate" type="number" value="18" min="0" max="40" step="0.1">
+        </div>
+        <div class="calc-field">
+          <label for="c-years">Term (years)</label>
+          <input id="c-years" type="number" value="15" min="1" max="40" step="1">
+        </div>
+        <div class="calc-result">
+          <span>Estimated monthly payment</span>
+          <strong id="calc-output">—</strong>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews-section" class="reviews-section" hidden>
+      <h2 class="section-title">What clients say</h2>
+      <div class="reviews" id="reviews"></div>
+    </section>
+
+    <section id="lead-section" class="lead-section">
+      <h2 class="section-title">Book a viewing / ask a question</h2>
+      <form class="lead-form" id="lead-form">
+        <input id="l-name" type="text" placeholder="Your name" required>
+        <input id="l-phone" type="text" placeholder="Phone or WhatsApp" required>
+        <textarea id="l-message" rows="3" placeholder="Which property, and what would you like to know?"></textarea>
+        <button type="submit" class="btn btn-primary btn-block">Send inquiry</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-in">
+      <div id="footer-brand"></div>
+      <div class="footer-contact" id="footer-contact"></div>
+    </div>
+  </footer>
+
+  <!-- Saved listings drawer (only active if features.savedListings is on) -->
+  <div class="cart-overlay" id="saved-overlay" hidden></div>
+  <aside class="cart-drawer" id="saved-drawer" hidden>
+    <div class="cart-head">
+      <strong>Saved listings</strong>
+      <button class="icon-btn" id="saved-close" aria-label="Close">&times;</button>
+    </div>
+    <div class="cart-items" id="saved-items"></div>
+  </aside>
+
+  <!-- Listing detail modal -->
+  <div class="modal-overlay" id="modal-overlay" hidden>
+    <div class="modal" id="modal-box"></div>
+  </div>
+
+  <script src="site.js"></script>
+  <script src="config.js"></script>
+  <script src="listings.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

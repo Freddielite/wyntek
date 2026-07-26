@@ -1,0 +1,64 @@
+{
+  "key": "logisticsPro",
+  "label": "Logistics / Courier Pro",
+  "dataFile": "shipments.js",
+  "defaultConfig": {
+    "siteName": "SwiftDrop Courier",
+    "tagline": "Same-day delivery across the city. Track, quote, and book online.",
+    "siteType": "logisticsPro",
+    "colors": { "primary": "#0B3D91", "accent": "#FF7A00", "background": "#F4F7FB", "text": "#0F1B2D" },
+    "font": "sans",
+    "hero": {
+      "headline": "Send it now. Track it live.",
+      "sub": "Estimate your cost, book a pickup, and follow your package every step of the way."
+    },
+    "features": {
+      "tracking": true, "rateEstimator": true, "booking": true, "quoteWhatsApp": true,
+      "coverage": true, "services": true, "reviews": true
+    },
+    "rates": {
+      "baseFee": 1500,
+      "perKm": 120,
+      "sizeMultiplier": { "small": 1, "medium": 1.4, "large": 2 },
+      "note": "Estimates only. Final price confirmed at pickup."
+    },
+    "coverage": ["Lagos Island", "Lekki / Ajah", "Ikeja", "Surulere", "Yaba", "Victoria Island", "Ikorodu", "Nationwide (interstate)"],
+    "contact": { "whatsapp": "", "email": "", "phone": "", "address": "" }
+  },
+  "files": ["index.html", "style.css", "app.js", "shipments.js", "README.txt", "admin/index.html"],
+  "listing": {
+    "title": "Logistics / Courier Pro — Live Customizer",
+    "description": "The premium tier of our logistics template: everything in the base version, plus a live rate estimator (base fee, per-km rate, parcel-size multipliers) and an online pickup booking form, so customers can quote and book without picking up the phone. Every element is live-editable before you buy.",
+    "price": 60000,
+    "highlights": ["Live rate estimator", "Online pickup booking", "Shipment tracking box", "Coverage area listings", "WhatsApp quote requests"]
+  },
+  "controls": [
+    { "type": "text", "path": "siteName", "label": "Business name", "maxLength": 60 },
+    { "type": "text", "path": "tagline", "label": "Tagline", "maxLength": 160 },
+    { "type": "text", "path": "hero.headline", "label": "Hero headline", "maxLength": 120 },
+    { "type": "text", "path": "hero.sub", "label": "Hero subtext", "maxLength": 240 },
+    { "type": "select", "path": "font", "label": "Font", "options": [["sans", "Sans (modern)"], ["serif", "Serif (classic)"], ["rounded", "Rounded (friendly)"]] },
+    { "type": "color", "path": "colors.primary", "label": "Primary color" },
+    { "type": "color", "path": "colors.accent", "label": "Accent color" },
+    { "type": "color", "path": "colors.background", "label": "Background color" },
+    { "type": "color", "path": "colors.text", "label": "Text color" },
+    { "type": "toggle", "path": "features.tracking", "label": "Shipment tracking box" },
+    { "type": "toggle", "path": "features.services", "label": "Services grid" },
+    { "type": "toggle", "path": "features.coverage", "label": "Coverage areas" },
+    { "type": "toggle", "path": "features.reviews", "label": "Customer reviews" },
+    { "type": "toggle", "path": "features.quoteWhatsApp", "label": "Get-a-quote on WhatsApp" },
+    { "type": "toggle", "path": "features.rateEstimator", "label": "Rate estimator" },
+    { "type": "toggle", "path": "features.booking", "label": "Pickup booking form" },
+    { "type": "list", "path": "coverage", "label": "Coverage areas list", "maxItems": 12, "itemMaxLength": 40 },
+    { "type": "number", "path": "rates.baseFee", "label": "Base fee", "min": 0 },
+    { "type": "number", "path": "rates.perKm", "label": "Rate per km", "min": 0 },
+    { "type": "number", "path": "rates.sizeMultiplier.small", "label": "Small parcel multiplier", "min": 0.1 },
+    { "type": "number", "path": "rates.sizeMultiplier.medium", "label": "Medium parcel multiplier", "min": 0.1 },
+    { "type": "number", "path": "rates.sizeMultiplier.large", "label": "Large parcel multiplier", "min": 0.1 },
+    { "type": "text", "path": "rates.note", "label": "Estimate disclaimer note", "maxLength": 160 },
+    { "type": "text", "path": "contact.whatsapp", "label": "WhatsApp number", "maxLength": 20 },
+    { "type": "text", "path": "contact.email", "label": "Contact email", "maxLength": 150 },
+    { "type": "text", "path": "contact.phone", "label": "Contact phone", "maxLength": 25 },
+    { "type": "text", "path": "contact.address", "label": "Contact address", "maxLength": 160 }
+  ]
+}

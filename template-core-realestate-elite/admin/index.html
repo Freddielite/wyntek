@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Site Admin</title>
+<style>
+  :root {
+    --wa-primary: #171512;
+    --wa-accent: #0f5132;
+    --wa-bg: #f7f5f0;
+    --wa-card: #ffffff;
+    --wa-border: #e5e1d8;
+    --wa-text: #171512;
+    --wa-muted: #75705f;
+    --wa-danger: #b3261e;
+    --wa-radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--wa-bg);
+    color: var(--wa-text);
+  }
+  .wa-center { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .wa-card {
+    background: var(--wa-card);
+    border: 1px solid var(--wa-border);
+    border-radius: var(--wa-radius);
+    padding: 32px;
+    max-width: 380px;
+    width: 100%;
+    text-align: center;
+  }
+  .wa-login h1 { margin: 0 0 6px; font-size: 22px; }
+  .wa-sub { color: var(--wa-muted); font-size: 14px; margin: 0 0 18px; }
+  .wa-error { color: var(--wa-danger); font-size: 13px; margin-bottom: 12px; }
+  .wa-login form { display: flex; flex-direction: column; gap: 10px; }
+  .wa-login input {
+    padding: 11px 12px;
+    border: 1px solid var(--wa-border);
+    border-radius: 8px;
+    font-size: 15px;
+  }
+  .wa-login button, .wa-btn {
+    cursor: pointer;
+    border: 1px solid var(--wa-border);
+    background: #fff;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--wa-text);
+  }
+  .wa-login button, .wa-btn-primary {
+    background: var(--wa-accent);
+    color: #fff;
+    border-color: var(--wa-accent);
+  }
+  .wa-btn-danger { color: var(--wa-danger); border-color: #e8b8b4; }
+  .wa-btn-sm { padding: 6px 10px; font-size: 12.5px; }
+  .wa-loading { color: var(--wa-muted); font-size: 15px; }
+
+  .wa-app { max-width: 980px; margin: 0 auto; padding: 0 20px 60px; }
+  .wa-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 0; border-bottom: 1px solid var(--wa-border); margin-bottom: 24px;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .wa-header-title { font-size: 18px; font-weight: 700; }
+  .wa-tabs { display: flex; gap: 6px; }
+  .wa-tab {
+    border: 1px solid var(--wa-border); background: #fff; border-radius: 999px;
+    padding: 8px 16px; font-size: 13.5px; font-weight: 600; cursor: pointer; color: var(--wa-muted);
+  }
+  .wa-tab-active { background: var(--wa-primary); color: #fff; border-color: var(--wa-primary); }
+  .wa-logout { background: none; border: none; color: var(--wa-muted); font-size: 13px; cursor: pointer; text-decoration: underline; }
+
+  .wa-toolbar { margin-bottom: 18px; }
+  .wa-empty { color: var(--wa-muted); padding: 40px 0; text-align: center; }
+
+  .wa-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+  .wa-item-card { background: var(--wa-card); border: 1px solid var(--wa-border); border-radius: var(--wa-radius); overflow: hidden; }
+  .wa-item-photo { height: 130px; background-size: cover; background-position: center; background-color: #efece3; }
+  .wa-item-photo-empty { display: flex; align-items: center; justify-content: center; font-size: 34px; }
+  .wa-item-body { padding: 12px 14px; }
+  .wa-item-title { font-weight: 700; font-size: 14.5px; margin-bottom: 2px; }
+  .wa-item-sub { color: var(--wa-muted); font-size: 13px; margin-bottom: 10px; }
+  .wa-item-actions { display: flex; gap: 8px; }
+
+  .wa-modal-overlay {
+    position: fixed; inset: 0; background: rgba(23,21,18,0.5);
+    display: flex; align-items: flex-start; justify-content: center;
+    padding: 40px 16px; overflow-y: auto; z-index: 100;
+  }
+  .wa-modal { background: #fff; border-radius: var(--wa-radius); max-width: 520px; width: 100%; padding: 0; }
+  .wa-modal-header { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; border-bottom: 1px solid var(--wa-border); }
+  .wa-modal-header h2 { margin: 0; font-size: 17px; }
+  .wa-modal-close { border: none; background: none; font-size: 22px; cursor: pointer; color: var(--wa-muted); line-height: 1; }
+
+  .wa-form { padding: 20px 22px 22px; }
+  .wa-fieldset { border: none; padding: 0; margin: 0 0 22px; }
+  .wa-fieldset legend { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--wa-muted); padding: 0 0 10px; }
+  .wa-field-row { margin-bottom: 14px; }
+  .wa-field-row label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+  .wa-field-row input[type="text"],
+  .wa-field-row input[type="number"],
+  .wa-field-row select,
+  .wa-field-row textarea {
+    width: 100%; padding: 9px 11px; border: 1px solid var(--wa-border); border-radius: 7px; font-size: 14px; font-family: inherit;
+  }
+  .wa-field-row-color input[type="color"] { width: 56px; height: 34px; border: 1px solid var(--wa-border); border-radius: 7px; padding: 2px; }
+  .wa-toggle { display: inline-flex; align-items: center; cursor: pointer; }
+  .wa-toggle input { margin-right: 8px; width: 16px; height: 16px; }
+
+  .wa-image-field { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .wa-image-field input[type="text"] { flex: 1; min-width: 160px; }
+  .wa-image-preview { width: 40px; height: 40px; border-radius: 6px; object-fit: cover; border: 1px solid var(--wa-border); }
+  .wa-uploading { opacity: 0.6; pointer-events: none; }
+  .wa-upload-btn { position: relative; white-space: nowrap; }
+
+  .wa-images-field { display: flex; flex-direction: column; gap: 8px; }
+  .wa-images-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .wa-image-row { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .wa-image-row img { width: 64px; height: 64px; object-fit: cover; border-radius: 6px; border: 1px solid var(--wa-border); }
+
+  .wa-form-actions { display: flex; gap: 10px; margin-top: 6px; }
+
+  .wa-toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: var(--wa-primary); color: #fff; padding: 10px 18px; border-radius: 999px;
+    font-size: 13.5px; z-index: 200; opacity: 1; transition: opacity 0.3s;
+  }
+  .wa-toast-error { background: var(--wa-danger); }
+  .wa-toast-out { opacity: 0; }
+</style>
+</head>
+<body>
+  <div id="wa-root"></div>
+  <script src="../site.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
